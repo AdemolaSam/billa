@@ -14,13 +14,18 @@ return new class extends Migration
         Schema::create('invoices', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('subscription_id')->constrained();
-            $table->string('period_start')->unique();
+            $table->foreignUuid('tenant_id')->constrained();
+            $table->string('period_start');
             $table->string('period_end');
+            $table->string('kind')->default('renewal');
             $table->string('status')->default('draft');
             $table->integer('subtotal');
             $table->integer('total');
             $table->integer('number');
             $table->timestamps();
+            // Indexes
+            $table->index(['tenant_id', 'status']);
+            $table->unique(['subscription_id', 'period_start', 'kind']);
         });
     }
 

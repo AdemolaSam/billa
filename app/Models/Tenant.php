@@ -3,14 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Tenant extends Model
 {
-    use HasUuids;
+    use HasFactory, HasUuids;
 
-    protected $fillable = ["name", "slug", "api_key_hash", "webhook_secret"];
+    protected $fillable = ['name', 'slug', 'api_key_hash', 'webhook_secret'];
 
     public function users(): HasMany
     {
@@ -26,5 +27,4 @@ class Tenant extends Model
     {
         return $this->hasMany(UsageEvent::class);
     }
-
 }

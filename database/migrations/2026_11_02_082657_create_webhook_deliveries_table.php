@@ -14,13 +14,17 @@ return new class extends Migration
         Schema::create('webhook_deliveries', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('webhook_endpoint_id')->constrained();
+            $table->foreignUuid('tenant_id')->constrained();
             $table->string('event');
             $table->json('payload');
             $table->integer('attempt');
             $table->string('status');
             $table->string('response_code');
-            $table->string('next_attemmt_at');
+            $table->string('next_attempt_at');
             $table->timestamps();
+            // Index
+            $table->index(['tenant_id', 'status']);
+            $table->index(['status', 'next_attempt_at']);
         });
     }
 

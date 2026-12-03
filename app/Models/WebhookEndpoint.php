@@ -2,17 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class WebhookEndpoint extends Model
 {
-    use HasUuids;
-    protected $fillable = ["tenant_id", "url", "events", "active"];
+    use BelongsToTenant, HasUuids;
 
-    public function tenant(): BelongsTo
-    {
-        return $this->belongsTo(Tenant::class);
-    }
+    protected $fillable = ['url', 'events', 'active'];
 }

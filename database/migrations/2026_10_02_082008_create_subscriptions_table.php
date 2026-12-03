@@ -15,6 +15,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->foreignUuid('customer_id')->constrained();
             $table->foreignUuid('plan_id')->constrained();
+            $table->foreignUuid('tenant_id')->constrained();
             $table->string('pending_plan_id');
             $table->string('status');
             $table->string('trial_ends_at');
@@ -25,6 +26,9 @@ return new class extends Migration
             $table->string('canceled_at');
             $table->string('canceled_at_period_end');
             $table->timestamps();
+            // Indexes
+            $table->index(['tenant_id', 'status']);
+            $table->index(['tenant_id', 'next_retry_at']);
         });
     }
 

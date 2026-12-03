@@ -15,7 +15,11 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->string('url');
             $table->json('events')->nullable();
+            $table->boolean('active')->default(true);
+            $table->foreignUuid('tenant_id')->constrained();
             $table->timestamps();
+            // Index
+            $table->index(['tenant_id', 'active']);
         });
     }
 

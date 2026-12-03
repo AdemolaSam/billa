@@ -14,12 +14,15 @@ return new class extends Migration
         Schema::create('payments', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('invoice_id')->constrained();
+            $table->foreignUuid('tenant_id')->constrained();
             $table->string('provider_reference');
             $table->string('status')->index();
             $table->integer('amount');
             $table->integer('attempt');
             $table->json('raw_response');
             $table->timestamps();
+            // Index
+            $table->index(['tenant_id', 'status']);
         });
     }
 
